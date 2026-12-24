@@ -1,0 +1,21 @@
+                                                   The Jenner System             18:02 Thursday, December 24, 2026     1
+
+                                                 Product_          total_
+                                          Obs       ID        num__of_product
+
+                                           1     P00069042           4
+                                           2     P00248942           3
+                                           3     P00087842           2
+                                           4     P00085442           1
+
+                                                   The Jenner System             18:02 Thursday, December 24, 2026     2
+
+                                                  The MEANS Procedure
+
+                                       Analysis Variable : total_num__of_product
+
+                           N            Mean         Std Dev         Minimum         Maximum
+                           -----------------------------------------------------------------
+                           4       2.5000000       1.2909944       1.0000000       4.0000000
+                           -----------------------------------------------------------------
+

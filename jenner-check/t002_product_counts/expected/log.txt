@@ -1,0 +1,75 @@
+1          options obs=100; /* cap input rows for the captured run */
+NOTE: Option OBS changed to 100.
+2
+3          data Black_Friday_New;
+4            input Product_ID :$9. Gender $ Purchase;
+5            datalines;
+18         ;
+19         run;
+
+NOTE: The data set WORK.BLACK_FRIDAY_NEW has 12 observations and 3 variables.
+NOTE: DATA statement used (Total process time):
+      real time           0.00 seconds
+      cpu time            0.00 seconds
+      
+
+20
+21         *Creare Sql Queries to get the total count of each product ID;
+22         proc sql;
+23             create table blackfriday_N as
+24             select product_id,count(product_id) as total_num__of_product
+25             from Black_Friday_New
+26             group by product_id;
+NOTE: Table WORK.BLACKFRIDAY_N created, with 6 rows and 2 columns.
+27         quit;
+NOTE: PROCEDURE SQL used (Total process time):
+      real time           0.02 seconds
+      cpu time            0.02 seconds
+      
+
+28         proc sql;
+29         	create table blackfriday2N as
+30         	select distinct*
+31         	from blackfriday_N;
+NOTE: Table WORK.BLACKFRIDAY2N created, with 6 rows and 2 columns.
+32         quit;
+NOTE: PROCEDURE SQL used (Total process time):
+      real time           0.01 seconds
+      cpu time            0.01 seconds
+      
+
+33         proc sort data= blackfriday2N out = Sorted
+34         DUPOUT=Product_ID
+35          NODUPKEY ;
+36         by DESCENDING total_num__of_product;
+37         run;
+NOTE: There were 6 observations read from the data set WORK.BLACKFRIDAY2N.
+NOTE: 2 duplicate observations were output to DUPOUT dataset.
+NOTE: 2 observations with duplicate key values were deleted.
+NOTE: The data set WORK.SORTED has 4 observations and 2 variables.
+NOTE: PROCEDURE SORT used (Total process time):
+      real time           0.00 seconds
+      cpu time            0.00 seconds
+      
+
+38
+39         *Top 10 purchase;
+40         proc print data=sorted(obs=10);
+41         run;
+
+NOTE: There were 4 observations read from the data set WORK.SORTED.
+NOTE: PROCEDURE PRINT used (Total process time):
+      real time           0.00 seconds
+      cpu time            0.00 seconds
+      
+
+42         *mean,Min and max purchase for variable total_num__of_purchase;
+43         proc means data =sorted;
+44         var total_num__of_product;
+45         run;
+NOTE: There were 4 observations read from the data set WORK.SORTED.
+NOTE: PROCEDURE MEANS used (Total process time):
+      real time           0.00 seconds
+      cpu time            0.00 seconds
+      
+
