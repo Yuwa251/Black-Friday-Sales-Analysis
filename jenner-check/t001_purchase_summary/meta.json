@@ -1,0 +1,7 @@
+{
+  "bundle": "t001_purchase_summary",
+  "source_file": "blackfridaysales.sas",
+  "source_blob_sha": "7a876a7bba7e409df01b230d411c5ec0dbc467b4",
+  "source_commit": "a1f3b1f2898ee8b1e47794f6bc143e82c53b5667",
+  "notes": "Steps from the author's script run on inline mock rows shaped like train.csv; LIBNAME Project replaced by WORK."
+}

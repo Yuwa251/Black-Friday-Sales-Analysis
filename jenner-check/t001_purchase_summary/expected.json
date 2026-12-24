@@ -1,0 +1,20 @@
+{
+  "_captured_at": "2026-12-24T18:05:00Z",
+  "_captured_run_id": "r_9f24045671504aa2a43b3b7c252104f0",
+  "status": "ok",
+  "exit_code": 0,
+  "log_contains": [
+    "NOTE: Option OBS changed to 100.",
+    "NOTE: The data set WORK.PROJECT_BLACK_FRIDAY_NEW has 20 observations and 9 variables.",
+    "NOTE: DATA statement used (Total process time):",
+    "NOTE: The query requires remerging summary statistics back with the original data."
+  ],
+  "log_does_not_contain": [
+    "ERROR:",
+    "[JENNER-ERROR"
+  ],
+  "diagnostics": {
+    "parse_warnings": [],
+    "runtime_warnings": []
+  }
+}

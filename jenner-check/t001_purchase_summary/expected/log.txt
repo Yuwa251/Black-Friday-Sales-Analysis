@@ -1,0 +1,103 @@
+1          options obs=100; /* cap input rows for the captured run */
+NOTE: Option OBS changed to 100.
+2
+3          /* Mock rows shaped like the Black Friday train.csv columns the script reads */
+4          data Project_Black_Friday_New;
+5            length User_ID 8 Product_ID $9 Gender $1 Age $5 City_Category $1 Stay_In_Current_City_Years $2;
+6            input User_ID Product_ID $ Gender $ Age $ Occupation City_Category $ Stay_In_Current_City_Years $ Marital_Status Purchase;
+7            datalines;
+28         ;
+29         run;
+
+NOTE: The data set WORK.PROJECT_BLACK_FRIDAY_NEW has 20 observations and 9 variables.
+NOTE: DATA statement used (Total process time):
+      real time           0.00 seconds
+      cpu time            0.00 seconds
+      
+
+30
+31         proc sql;
+32             create table blackfriday_new as
+33             select User_ID,Gender, Age, Occupation, City_Category, Stay_In_Current_City_Years, Marital_Status,sum(purchase) as total_purchase
+34             from Project_Black_Friday_New
+35             group by User_ID;
+NOTE: The query requires remerging summary statistics back with the original data.
+NOTE: Table WORK.BLACKFRIDAY_NEW created, with 20 rows and 8 columns.
+36         quit;
+NOTE: PROCEDURE SQL used (Total process time):
+      real time           0.02 seconds
+      cpu time            0.02 seconds
+      
+
+37         proc sql;
+38         	create table blac_fri as
+39         	select distinct*
+40         	from blackfriday_new;
+NOTE: Table WORK.BLAC_FRI created, with 10 rows and 8 columns.
+41         quit;
+NOTE: PROCEDURE SQL used (Total process time):
+      real time           0.01 seconds
+      cpu time            0.01 seconds
+      
+
+42
+43         *DESCRIPTIVE STATISTICS;
+44         PROC MEANS DATA = blac_fri;
+45          VAR total_purchase;
+46         RUN;
+NOTE: There were 10 observations read from the data set WORK.BLAC_FRI.
+NOTE: PROCEDURE MEANS used (Total process time):
+      real time           0.00 seconds
+      cpu time            0.00 seconds
+      
+
+47         *Gender Frequency;
+48         PROC FREQ DATA = blac_fri ;
+49          TABLE Gender;
+50         RUN;
+NOTE: There were 10 observations read from the data set WORK.BLAC_FRI.
+NOTE: PROCEDURE FREQ used (Total process time):
+      real time           0.00 seconds
+      cpu time            0.00 seconds
+      
+
+51         *USE Age Frequency;
+52         PROC FREQ DATA = blac_fri;
+53          TABLE Age;
+54         RUN;
+NOTE: There were 10 observations read from the data set WORK.BLAC_FRI.
+NOTE: PROCEDURE FREQ used (Total process time):
+      real time           0.00 seconds
+      cpu time            0.00 seconds
+      
+
+55         *Gender/purchase;
+56         proc anova data = blac_fri;
+57         class gender;
+58         model total_Purchase = gender;
+59         run;
+60         *City_Category/Purchase;
+61         proc anova data = blac_fri;
+NOTE: PROCEDURE ANOVA used (Total process time):
+      real time           0.00 seconds
+      cpu time            0.00 seconds
+      
+
+62         class CITY_CATEGORY;
+63         model total_Purchase = CITY_CATEGORY;
+64         run;
+65         *Marital_status&Occupation/total_purchase;
+66         PROC CORR DATA = blac_fri ;
+NOTE: PROCEDURE ANOVA used (Total process time):
+      real time           0.00 seconds
+      cpu time            0.00 seconds
+      
+
+67          VAR marital_status occupation;
+68          WITH total_purchase;
+69         RUN;
+NOTE: PROCEDURE CORR used (Total process time):
+      real time           0.00 seconds
+      cpu time            0.00 seconds
+      
+
